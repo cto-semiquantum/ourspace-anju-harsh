@@ -493,6 +493,17 @@ fun GalleryScreen(
                 }
 
                 Column(modifier = Modifier.fillMaxSize()) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 6.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(Brush.horizontalGradient(listOf(PurpleAccent.copy(alpha = 0.22f), PinkAccent.copy(alpha = 0.18f))))
+                            .padding(vertical = 8.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text("$partnerName ♡ • Online", color = PinkAccent, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+                    }
                     LazyColumn(
                         modifier = Modifier.weight(1f).fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -507,9 +518,10 @@ fun GalleryScreen(
                                 Card(
                                     onClick = { replyTo = m.text.take(40) },
                                     colors = CardDefaults.cardColors(
-                                        containerColor = if (isMe) PinkAccent.copy(alpha = 0.2f) else OledCard
+                                        containerColor = if (isMe) PurpleAccent.copy(alpha = 0.28f) else OledCard
                                     ),
-                                    shape = RoundedCornerShape(16.dp)
+                                    border = BorderStroke(1.dp, if (isMe) PinkAccent.copy(alpha = 0.35f) else PurpleAccent.copy(alpha = 0.2f)),
+                                    shape = if (isMe) RoundedCornerShape(18.dp, 4.dp, 18.dp, 18.dp) else RoundedCornerShape(4.dp, 18.dp, 18.dp, 18.dp)
                                 ) {
                                     Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
                                         if (m.replyToText.isNotBlank()) {
