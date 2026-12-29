@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.OurSpace" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#040814</item>
+        <item name="android:navigationBarColor">#040814</item>
+    </style>
+</resources>

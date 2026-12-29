@@ -1,0 +1,144 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isCoupleMember(coupleId) {
+      return isSignedIn()
+        && request.auth.uid in get(/databases/$(database)/documents/couples/$(coupleId)).data.memberUids;
+    }
+
+    function isCouplePaired(coupleId) {
+      return isCoupleMember(coupleId)
+        && get(/databases/$(database)/documents/couples/$(coupleId)).data.memberUids.size() == 2;
+    }
+
+    match /app_config/android_release {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.token.email == 'harsh@love.com';
+    }
+
+    match /users/{uid} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn() && request.auth.uid == uid;
+      allow delete: if false;
+    }
+
+    match /couples/{coupleId} {
+      allow read: if isSignedIn();
+
+      allow create: if isSignedIn()
+        && request.resource.data.createdByUid == request.auth.uid
+        && request.resource.data.memberUids.size() == 1
+        && request.resource.data.memberUids[0] == request.auth.uid;
+
+      // Allow partner to redeem a 1-member couple OR paired members to update loveNote
+      allow update: if (isSignedIn()
+        && resource.data.memberUids.size() == 1
+        && !(request.auth.uid in resource.data.memberUids)
+        && request.resource.data.memberUids.size() == 2
+        && request.resource.data.memberUids[0] == resource.data.memberUids[0]
+        && request.resource.data.memberUids[1] == request.auth.uid
+        && request.resource.data.inviteCode == resource.data.inviteCode
+        && request.resource.data.createdByUid == resource.data.createdByUid)
+        || (isCouplePaired(coupleId)
+        && request.resource.data.memberUids == resource.data.memberUids);
+
+      allow delete: if false;
+
+      match /photos/{photoId} {
+        allow read: if isCouplePaired(coupleId);
+
+        allow create: if isCouplePaired(coupleId)
+          && request.resource.data.uploaderUid == request.auth.uid
+          && request.resource.data.coupleId == coupleId;
+
+        allow update: if isCouplePaired(coupleId)
+          && request.resource.data.uploaderUid == resource.data.uploaderUid
+          && request.resource.data.coupleId == resource.data.coupleId
+          && request.resource.data.storagePath == resource.data.storagePath;
+
+        allow delete: if isCouplePaired(coupleId)
+          && resource.data.uploaderUid == request.auth.uid;
+
+        match /comments/{commentId} {
+          allow read, create: if isCouplePaired(coupleId);
+          allow delete: if isCouplePaired(coupleId)
+            && resource.data.authorUid == request.auth.uid;
+        }
+      }
+
+      match /messages/{msgId} {
+        allow read, create, update: if isCouplePaired(coupleId);
+        allow delete: if isCouplePaired(coupleId)
+          && resource.data.senderUid == request.auth.uid;
+      }
+
+      match /questions/{qId} {
+        allow read, create, update: if isCouplePaired(coupleId);
+        allow delete: if false;
+      }
+
+      match /letters/{letterId} {
+        allow read: if isCouplePaired(coupleId)
+          && (resource.data.authorUid == request.auth.uid
+              || resource.data.unlockAt == null
+              || request.time.toMillis() >= resource.data.unlockAt);
+        allow create, update: if isCouplePaired(coupleId);
+        allow delete: if isCouplePaired(coupleId)
+          && resource.data.authorUid == request.auth.uid;
+      }
+
+      match /diary/{entryId} {
+        allow read: if isCouplePaired(coupleId)
+          && (resource.data.isPrivate != true || resource.data.authorUid == request.auth.uid);
+        allow create: if isCouplePaired(coupleId)
+          && request.resource.data.authorUid == request.auth.uid;
+        allow update, delete: if isCouplePaired(coupleId)
+          && resource.data.authorUid == request.auth.uid;
+      }
+
+      match /together/{itemId} {
+        allow read, create, update, delete: if isCouplePaired(coupleId);
+      }
+
+      match /capsules/{capsuleId} {
+        allow read: if isCouplePaired(coupleId)
+          && (resource.data.authorUid == request.auth.uid
+              || request.time.toMillis() >= resource.data.unlockAt);
+        allow create: if isCouplePaired(coupleId)
+          && request.resource.data.authorUid == request.auth.uid;
+        allow update, delete: if false;
+      }
+
+      match /pet/{docId} {
+        allow read, create, update: if isCouplePaired(coupleId);
+        allow delete: if false;
+      }
+
+      match /games/{gameId} {
+        allow read, create, update: if isCouplePaired(coupleId);
+        allow delete: if isCouplePaired(coupleId);
+      }
+
+      match /pings/{pingId} {
+        allow read, create: if isCouplePaired(coupleId);
+        allow delete: if false;
+      }
+
+      match /songs/{songId} {
+        allow read, create, delete: if isCouplePaired(coupleId);
+      }
+
+      match /moods/{moodId} {
+        allow read, create, update: if isCouplePaired(coupleId);
+      }
+
+      match /calendar/{eventId} {
+        allow read, create, delete: if isCouplePaired(coupleId);
+      }
+    }
+  }
+}

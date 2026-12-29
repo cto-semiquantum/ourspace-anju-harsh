@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANJU × HARSH ♡</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    :root { --bg:#040814; --card:#0B1220; --pink:#F48FB1; --blue:#9D7BFF; --text:#F5F7FF; --muted:#9AA8C7; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,sans-serif; }
+    .center { min-height:100vh; display:grid; place-items:center; padding:20px; }
+    .card { background:var(--card); border:1px solid rgba(91,140,255,.22); border-radius:20px; padding:24px; width:100%; max-width:380px; }
+    input, textarea, select { width:100%; padding:10px 12px; margin-bottom:8px; border-radius:12px; border:1px solid #26355E; background:var(--bg); color:var(--text); font-family:inherit; }
+    button { cursor:pointer; border:none; border-radius:12px; padding:10px 16px; font-weight:700; }
+    .btn-pink { background:var(--pink); color:var(--bg); }
+    .btn-blue { background:var(--blue); color:var(--bg); }
+    .wrap { max-width:960px; margin:0 auto; padding:20px; }
+    header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px; }
+    .pill { background:var(--card); border:1px solid rgba(244,143,177,.35); padding:6px 12px; border-radius:999px; font-size:12px; color:var(--pink); cursor:pointer; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+    .tab { background:var(--card); color:var(--text); border-radius:999px; padding:8px 16px; }
+    .tab.active { background:var(--blue); color:var(--bg); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:12px; }
+    .photo { background:var(--card); border-radius:16px; overflow:hidden; border:1px solid rgba(91,140,255,.2); }
+    .photo img { width:100%; height:180px; object-fit:cover; display:block; }
+    .list { display:flex; flex-direction:column; gap:10px; }
+    .item { background:var(--card); padding:14px; border-radius:14px; }
+    .row { display:flex; gap:8px; align-items:center; }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+  <div id="loginView" class="center">
+    <form id="loginForm" class="card">
+      <h2 style="color:var(--pink);margin:0 0 6px;">ANJU × HARSH ♡</h2>
+      <p style="color:var(--muted);font-size:13px;margin:0 0 16px;">Full Web Panel</p>
+      <input id="email" type="email" value="harsh@love.com" placeholder="Email" required />
+      <input id="password" type="password" placeholder="Password" required />
+      <p id="err" style="color:#ff6b6b;font-size:12px;min-height:16px;"></p>
+      <button class="btn-pink" style="width:100%;" type="submit">Sign In</button>
+    </form>
+  </div>
+
+  <div id="appView" class="wrap hidden">
+    <header>
+      <div>
+        <h2 style="color:var(--pink);margin:0;">ANJU × HARSH ♡</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+          <span id="loveNoteBtn" class="pill" title="Click to edit">I love you, Anju ❤️</span>
+          <span id="storageBadge" class="pill" style="border-color:rgba(91,140,255,.35);color:var(--blue);">Storage: 0 MB / 1024 MB</span>
+        </div>
+      </div>
+      <button id="logoutBtn" style="background:var(--card);color:var(--muted);border:1px solid #26355E;">Sign Out</button>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="photos">Photos</button>
+      <button class="tab" data-tab="chat">Chat</button>
+      <button class="tab" data-tab="diary">Diary</button>
+      <button class="tab" data-tab="letters">Letters</button>
+    </div>
+
+    <div id="actionBar" style="margin-bottom:14px;"></div>
+    <div id="content"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+    import { getFirestore, doc, collection, query, orderBy, onSnapshot, addDoc, updateDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+    const app = initializeApp({
+      apiKey: 'AIzaSyAfZLehxO2Xt2W1cdQOnEN0f2oyin_hCvc',
+      authDomain: 'anju-harsh-ourspace-2026-7efdd.firebaseapp.com',
+      projectId: 'anju-harsh-ourspace-2026-7efdd'
+    });
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const BROKER = 'https://wxbifoqmyxoeunjxcnwb.supabase.co/functions/v1/storage-broker';
+
+    let currentTab = 'photos', photos = [], messages = [], diary = [], letters = [], urlCache = {};
+    let currentUser = null, coupleId = null, displayName = 'Partner';
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTab = btn.dataset.tab;
+        render();
+      };
+    });
+
+    loginForm.onsubmit = async (e) => {
+      e.preventDefault();
+      err.textContent = '';
+      try { await signInWithEmailAndPassword(auth, email.value.trim(), password.value); }
+      catch (ex) { err.textContent = ex.message; }
+    };
+    logoutBtn.onclick = () => signOut(auth);
+
+    loveNoteBtn.onclick = async () => {
+      if (!coupleId) return;
+      const next = prompt('Send a cute note ❤️:', loveNoteBtn.textContent);
+      if (next && next.trim()) await updateDoc(doc(db, 'couples', coupleId), { loveNote: next.trim() });
+    };
+
+    async function callBroker(payload) {
+      const token = await currentUser.getIdToken();
+      const r = await fetch(BROKER, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify(payload)
+      });
+      return r.json();
+    }
+
+    async function loadUrls() {
+      for (const p of photos.slice(0, 30)) {
+        if (!p.storagePath || urlCache[p.storagePath]) continue;
+        const d = await callBroker({ action: 'download-url', storagePath: p.storagePath });
+        if (d.signedUrl) { urlCache[p.storagePath] = d.signedUrl; renderContent(); }
+      }
+    }
+
+    window.deletePhotoItem = async (id, storagePath) => {
+      if (!confirm('Delete this photo from both Firestore & Supabase?')) return;
+      if (storagePath) await callBroker({ action: 'delete', storagePath });
+      await deleteDoc(doc(db, 'couples', coupleId, 'photos', id));
+    };
+
+    function renderActionBar() {
+      const bar = document.getElementById('actionBar');
+      if (currentTab === 'photos') {
+        bar.innerHTML = `
+          <div class="item row" style="flex-wrap:wrap;">
+            <input id="fileIn" type="file" accept="image/*" style="flex:1;margin:0;" />
+            <input id="capIn" placeholder="Caption..." style="flex:1;margin:0;" />
+            <select id="secIn" style="width:auto;margin:0;"><option value="cute">Cute ♡</option><option value="private">Private 🔒</option></select>
+            <button id="upBtn" class="btn-pink">Upload</button>
+            <button id="zipBtn" class="btn-blue">Download All (ZIP)</button>
+          </div>`;
+        zipBtn.onclick = async () => {
+          if (!photos.length) return alert('No photos to download');
+          zipBtn.disabled = true; zipBtn.textContent = 'Zipping...';
+          const zip = new JSZip();
+          for (let i = 0; i < photos.length; i++) {
+            const p = photos[i];
+            let url = urlCache[p.storagePath];
+            if (!url && p.storagePath) {
+              const d = await callBroker({ action: 'download-url', storagePath: p.storagePath });
+              url = d.signedUrl;
+            }
+            if (url) {
+              const blob = await (await fetch(url)).blob();
+              const ext = (p.storagePath.split('.').pop() || 'jpg').split('?')[0];
+              zip.file(`${i + 1}_${p.uploaderName}_${p.section || 'cute'}.${ext}`, blob);
+            }
+          }
+          const content = await zip.generateAsync({ type: 'blob' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(content);
+          a.download = `anju_harsh_memories_${new Date().toISOString().slice(0, 10)}.zip`;
+          a.click();
+          zipBtn.disabled = false; zipBtn.textContent = 'Download All (ZIP)';
+        };
+        upBtn.onclick = async () => {
+          const f = fileIn.files[0]; if (!f) return alert('Select an image');
+          upBtn.disabled = true; upBtn.textContent = 'Uploading...';
+          const b = await callBroker({ action: 'upload-url', mimeType: f.type || 'image/jpeg', sizeBytes: f.size });
+          if (b.signedUrl) {
+            await fetch(b.signedUrl, { method: 'PUT', headers: { 'Content-Type': f.type || 'image/jpeg' }, body: f });
+            await addDoc(collection(db, 'couples', coupleId, 'photos'), {
+              coupleId, uploaderUid: currentUser.uid, uploaderName: displayName, caption: capIn.value.trim(),
+              memoryDate: Date.now(), storagePath: b.storagePath, downloadUrl: '', isFavourite: false,
+              section: secIn.value, mediaType: 'image', createdAt: Date.now()
+            });
+            fileIn.value = ''; capIn.value = '';
+          } else alert(b.error || 'Upload failed');
+          upBtn.disabled = false; upBtn.textContent = 'Upload';
+        };
+      } else if (currentTab === 'chat') {
+        bar.innerHTML = `<div class="item row"><input id="msgIn" placeholder="Message..." style="margin:0;flex:1;" /><button id="sendBtn" class="btn-pink">Send</button></div>`;
+        sendBtn.onclick = async () => {
+          if (!msgIn.value.trim()) return;
+          await addDoc(collection(db, 'couples', coupleId, 'messages'), {
+            senderUid: currentUser.uid, senderName: displayName, text: msgIn.value.trim(), audioPath: '', createdAt: Date.now()
+          });
+          msgIn.value = '';
+        };
+      } else if (currentTab === 'diary') {
+        bar.innerHTML = `<div class="item"><input id="dTitle" placeholder="Mood / Title..." /><textarea id="dBody" placeholder="Write about your day..."></textarea><button id="dBtn" class="btn-blue">Save Tonight 🌙</button></div>`;
+        dBtn.onclick = async () => {
+          if (!dBody.value.trim()) return;
+          await addDoc(collection(db, 'couples', coupleId, 'diary'), {
+            authorUid: currentUser.uid, authorName: displayName, title: dTitle.value.trim() || 'Tonight 🌙', body: dBody.value.trim(), createdAt: Date.now()
+          });
+          dTitle.value = ''; dBody.value = '';
+        };
+      } else {
+        bar.innerHTML = `<div class="item"><input id="lTitle" placeholder="Letter title..." /><textarea id="lBody" placeholder="Write a secret love letter..."></textarea><button id="lBtn" class="btn-pink">Save Letter 💌</button></div>`;
+        lBtn.onclick = async () => {
+          if (!lTitle.value.trim() || !lBody.value.trim()) return;
+          await addDoc(collection(db, 'couples', coupleId, 'letters'), {
+            authorUid: currentUser.uid, authorName: displayName, title: lTitle.value.trim(), body: lBody.value.trim(), createdAt: Date.now()
+          });
+          lTitle.value = ''; lBody.value = '';
+        };
+      }
+    }
+
+    function renderContent() {
+      const el = document.getElementById('content');
+      if (currentTab === 'photos') {
+        el.className = 'grid';
+        el.innerHTML = photos.map(p => `
+          <div class="photo">
+            ${urlCache[p.storagePath] ? `<img src="${urlCache[p.storagePath]}" />` : ''}
+            <div style="padding:10px;font-size:12px;">
+              <div>${p.caption || 'Memory'}</div>
+              <div style="color:var(--muted);margin:4px 0;">${p.uploaderName} • ${p.section || 'cute'}</div>
+              ${p.uploaderUid === currentUser?.uid ? `<button onclick="deletePhotoItem('${p.id}','${p.storagePath}')" style="background:#3a1828;color:#ff8aa8;padding:4px 8px;font-size:11px;">Delete</button>` : ''}
+            </div>
+          </div>`).join('');
+      } else if (currentTab === 'chat') {
+        el.className = 'list';
+        el.innerHTML = messages.map(m => `<div class="item"><span style="color:var(--pink);font-size:12px;">${m.senderName}: </span>${m.text}</div>`).join('');
+      } else if (currentTab === 'diary') {
+        el.className = 'list';
+        el.innerHTML = diary.map(d => `<div class="item"><div style="color:var(--blue);font-weight:700;">${d.title}</div><div style="color:var(--pink);font-size:12px;margin:2px 0 6px;">${d.authorName}</div><div>${d.body}</div></div>`).join('');
+      } else {
+        el.className = 'list';
+        el.innerHTML = letters.map(l => `<div class="item"><div style="color:var(--pink);font-weight:700;">${l.title}</div><div style="color:var(--blue);font-size:12px;margin:2px 0 6px;">From ${l.authorName}</div><div>${l.body}</div></div>`).join('');
+      }
+    }
+
+    function render() { renderActionBar(); renderContent(); }
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      loginView.classList.toggle('hidden', !!user);
+      appView.classList.toggle('hidden', !user);
+      if (!user) return;
+      onSnapshot(doc(db, 'users', user.uid), (uSnap) => {
+        displayName = uSnap.data()?.displayName || 'Partner';
+        coupleId = uSnap.data()?.coupleId;
+        if (!coupleId) return;
+        onSnapshot(doc(db, 'couples', coupleId), s => loveNoteBtn.textContent = s.data()?.loveNote || 'I love you, Anju ❤️');
+        onSnapshot(query(collection(db, 'couples', coupleId, 'photos'), orderBy('createdAt', 'desc')), s => {
+          photos = s.docs.map(d => ({id:d.id,...d.data()}));
+          storageBadge.textContent = `Photos: ${photos.length} (~${(photos.length * 1.5).toFixed(1)} MB / 1024 MB)`;
+          renderContent(); loadUrls();
+        });
+        onSnapshot(query(collection(db, 'couples', coupleId, 'messages'), orderBy('createdAt', 'desc')), s => { messages = s.docs.map(d => ({id:d.id,...d.data()})); if (currentTab==='chat') renderContent(); });
+        onSnapshot(query(collection(db, 'couples', coupleId, 'diary'), orderBy('createdAt', 'desc')), s => { diary = s.docs.map(d => ({id:d.id,...d.data()})); if (currentTab==='diary') renderContent(); });
+        onSnapshot(query(collection(db, 'couples', coupleId, 'letters'), orderBy('createdAt', 'desc')), s => { letters = s.docs.map(d => ({id:d.id,...d.data()})); if (currentTab==='letters') renderContent(); });
+        render();
+      });
+    });
+  </script>
+</body>
+</html>
