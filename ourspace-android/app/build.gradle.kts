@@ -25,8 +25,8 @@ android {
         applicationId = "com.ourspace.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 10
-        versionName = "3.0.3"
+        versionCode = 11
+        versionName = "3.0.4"
 
         buildConfigField("String", "BASE_URL", "\"$baseUrl\"")
         buildConfigField("String", "SUPABASE_BROKER_URL", "\"$supabaseBrokerUrl\"")

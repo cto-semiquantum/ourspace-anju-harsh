@@ -414,49 +414,6 @@ fun GalleryScreen(
                         }
                     }
                     item {
-                        var featureQuery by remember { mutableStateOf("") }
-                        var featureCat by remember { mutableStateOf("All") }
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("Explore Our Space ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                            OutlinedTextField(
-                                value = featureQuery,
-                                onValueChange = { featureQuery = it },
-                                placeholder = { Text("Search features...") },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
-                                listOf("All", "Relationship", "Memories", "Together", "Special").forEach { c ->
-                                    FilterChip(selected = featureCat == c, onClick = { featureCat = c }, label = { Text(c, fontSize = 11.sp) })
-                                }
-                            }
-                            val filteredFeatures = remember(featureQuery, featureCat) {
-                                FeatureRegistry.all.filter { f ->
-                                    (featureCat == "All" || f.category == featureCat) &&
-                                        (featureQuery.isBlank() || f.title.contains(featureQuery, true) || f.subtitle.contains(featureQuery, true))
-                                }
-                            }
-                            filteredFeatures.forEach { f ->
-                                Card(
-                                    onClick = { f.targetTab?.let(onSelectTab) },
-                                    colors = CardDefaults.cardColors(containerColor = OledCard),
-                                    border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.28f)),
-                                    shape = RoundedCornerShape(16.dp),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                        Icon(f.icon, contentDescription = f.title, tint = PinkAccent)
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            Text(f.title, color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                                            Text(f.subtitle, color = TextSecondary, fontSize = 12.sp)
-                                        }
-                                        Text("Open →", color = PurpleAccent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    item {
                         Card(
                             onClick = { onSelectTab(GalleryTab.CUTE) },
                             colors = CardDefaults.cardColors(containerColor = OledCard),
@@ -540,49 +497,6 @@ fun GalleryScreen(
                         }
                     }
                     item {
-                        var featureQuery by remember { mutableStateOf("") }
-                        var featureCat by remember { mutableStateOf("All") }
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("Explore Our Space ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                            OutlinedTextField(
-                                value = featureQuery,
-                                onValueChange = { featureQuery = it },
-                                placeholder = { Text("Search features...") },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
-                                listOf("All", "Relationship", "Memories", "Together", "Special").forEach { c ->
-                                    FilterChip(selected = featureCat == c, onClick = { featureCat = c }, label = { Text(c, fontSize = 11.sp) })
-                                }
-                            }
-                            val filteredFeatures = remember(featureQuery, featureCat) {
-                                FeatureRegistry.all.filter { f ->
-                                    (featureCat == "All" || f.category == featureCat) &&
-                                        (featureQuery.isBlank() || f.title.contains(featureQuery, true) || f.subtitle.contains(featureQuery, true))
-                                }
-                            }
-                            filteredFeatures.forEach { f ->
-                                Card(
-                                    onClick = { f.targetTab?.let(onSelectTab) },
-                                    colors = CardDefaults.cardColors(containerColor = OledCard),
-                                    border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.28f)),
-                                    shape = RoundedCornerShape(16.dp),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                        Icon(f.icon, contentDescription = f.title, tint = PinkAccent)
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            Text(f.title, color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                                            Text(f.subtitle, color = TextSecondary, fontSize = 12.sp)
-                                        }
-                                        Text("Open →", color = PurpleAccent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    item {
                         Card(
                             colors = CardDefaults.cardColors(containerColor = OledCard),
                             border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.3f)),
@@ -602,49 +516,6 @@ fun GalleryScreen(
                                             Text(count, color = PurpleAccent, fontWeight = FontWeight.Bold, fontSize = 18.sp)
                                             Text(label, color = TextSecondary, fontSize = 11.sp)
                                         }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    item {
-                        var featureQuery by remember { mutableStateOf("") }
-                        var featureCat by remember { mutableStateOf("All") }
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("Explore Our Space ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                            OutlinedTextField(
-                                value = featureQuery,
-                                onValueChange = { featureQuery = it },
-                                placeholder = { Text("Search features...") },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
-                                listOf("All", "Relationship", "Memories", "Together", "Special").forEach { c ->
-                                    FilterChip(selected = featureCat == c, onClick = { featureCat = c }, label = { Text(c, fontSize = 11.sp) })
-                                }
-                            }
-                            val filteredFeatures = remember(featureQuery, featureCat) {
-                                FeatureRegistry.all.filter { f ->
-                                    (featureCat == "All" || f.category == featureCat) &&
-                                        (featureQuery.isBlank() || f.title.contains(featureQuery, true) || f.subtitle.contains(featureQuery, true))
-                                }
-                            }
-                            filteredFeatures.forEach { f ->
-                                Card(
-                                    onClick = { f.targetTab?.let(onSelectTab) },
-                                    colors = CardDefaults.cardColors(containerColor = OledCard),
-                                    border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.28f)),
-                                    shape = RoundedCornerShape(16.dp),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                        Icon(f.icon, contentDescription = f.title, tint = PinkAccent)
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            Text(f.title, color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                                            Text(f.subtitle, color = TextSecondary, fontSize = 12.sp)
-                                        }
-                                        Text("Open →", color = PurpleAccent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                                     }
                                 }
                             }
@@ -822,49 +693,6 @@ fun GalleryScreen(
                         }
                     }
                     item {
-                        var featureQuery by remember { mutableStateOf("") }
-                        var featureCat by remember { mutableStateOf("All") }
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("Explore Our Space ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                            OutlinedTextField(
-                                value = featureQuery,
-                                onValueChange = { featureQuery = it },
-                                placeholder = { Text("Search features...") },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
-                                listOf("All", "Relationship", "Memories", "Together", "Special").forEach { c ->
-                                    FilterChip(selected = featureCat == c, onClick = { featureCat = c }, label = { Text(c, fontSize = 11.sp) })
-                                }
-                            }
-                            val filteredFeatures = remember(featureQuery, featureCat) {
-                                FeatureRegistry.all.filter { f ->
-                                    (featureCat == "All" || f.category == featureCat) &&
-                                        (featureQuery.isBlank() || f.title.contains(featureQuery, true) || f.subtitle.contains(featureQuery, true))
-                                }
-                            }
-                            filteredFeatures.forEach { f ->
-                                Card(
-                                    onClick = { f.targetTab?.let(onSelectTab) },
-                                    colors = CardDefaults.cardColors(containerColor = OledCard),
-                                    border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.28f)),
-                                    shape = RoundedCornerShape(16.dp),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                        Icon(f.icon, contentDescription = f.title, tint = PinkAccent)
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            Text(f.title, color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                                            Text(f.subtitle, color = TextSecondary, fontSize = 12.sp)
-                                        }
-                                        Text("Open →", color = PurpleAccent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    item {
                         Card(
                             colors = CardDefaults.cardColors(containerColor = OledCard),
                             border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.3f)),
@@ -884,49 +712,6 @@ fun GalleryScreen(
                                             Text(count, color = PurpleAccent, fontWeight = FontWeight.Bold, fontSize = 18.sp)
                                             Text(label, color = TextSecondary, fontSize = 11.sp)
                                         }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    item {
-                        var featureQuery by remember { mutableStateOf("") }
-                        var featureCat by remember { mutableStateOf("All") }
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("Explore Our Space ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                            OutlinedTextField(
-                                value = featureQuery,
-                                onValueChange = { featureQuery = it },
-                                placeholder = { Text("Search features...") },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
-                                listOf("All", "Relationship", "Memories", "Together", "Special").forEach { c ->
-                                    FilterChip(selected = featureCat == c, onClick = { featureCat = c }, label = { Text(c, fontSize = 11.sp) })
-                                }
-                            }
-                            val filteredFeatures = remember(featureQuery, featureCat) {
-                                FeatureRegistry.all.filter { f ->
-                                    (featureCat == "All" || f.category == featureCat) &&
-                                        (featureQuery.isBlank() || f.title.contains(featureQuery, true) || f.subtitle.contains(featureQuery, true))
-                                }
-                            }
-                            filteredFeatures.forEach { f ->
-                                Card(
-                                    onClick = { f.targetTab?.let(onSelectTab) },
-                                    colors = CardDefaults.cardColors(containerColor = OledCard),
-                                    border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.28f)),
-                                    shape = RoundedCornerShape(16.dp),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                        Icon(f.icon, contentDescription = f.title, tint = PinkAccent)
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            Text(f.title, color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                                            Text(f.subtitle, color = TextSecondary, fontSize = 12.sp)
-                                        }
-                                        Text("Open →", color = PurpleAccent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                                     }
                                 }
                             }
@@ -1100,49 +885,6 @@ fun GalleryScreen(
                         }
                     }
                     item {
-                        var featureQuery by remember { mutableStateOf("") }
-                        var featureCat by remember { mutableStateOf("All") }
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("Explore Our Space ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                            OutlinedTextField(
-                                value = featureQuery,
-                                onValueChange = { featureQuery = it },
-                                placeholder = { Text("Search features...") },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
-                                listOf("All", "Relationship", "Memories", "Together", "Special").forEach { c ->
-                                    FilterChip(selected = featureCat == c, onClick = { featureCat = c }, label = { Text(c, fontSize = 11.sp) })
-                                }
-                            }
-                            val filteredFeatures = remember(featureQuery, featureCat) {
-                                FeatureRegistry.all.filter { f ->
-                                    (featureCat == "All" || f.category == featureCat) &&
-                                        (featureQuery.isBlank() || f.title.contains(featureQuery, true) || f.subtitle.contains(featureQuery, true))
-                                }
-                            }
-                            filteredFeatures.forEach { f ->
-                                Card(
-                                    onClick = { f.targetTab?.let(onSelectTab) },
-                                    colors = CardDefaults.cardColors(containerColor = OledCard),
-                                    border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.28f)),
-                                    shape = RoundedCornerShape(16.dp),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                        Icon(f.icon, contentDescription = f.title, tint = PinkAccent)
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            Text(f.title, color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                                            Text(f.subtitle, color = TextSecondary, fontSize = 12.sp)
-                                        }
-                                        Text("Open →", color = PurpleAccent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    item {
                         Card(
                             colors = CardDefaults.cardColors(containerColor = OledCard),
                             border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.3f)),
@@ -1162,49 +904,6 @@ fun GalleryScreen(
                                             Text(count, color = PurpleAccent, fontWeight = FontWeight.Bold, fontSize = 18.sp)
                                             Text(label, color = TextSecondary, fontSize = 11.sp)
                                         }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    item {
-                        var featureQuery by remember { mutableStateOf("") }
-                        var featureCat by remember { mutableStateOf("All") }
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("Explore Our Space ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                            OutlinedTextField(
-                                value = featureQuery,
-                                onValueChange = { featureQuery = it },
-                                placeholder = { Text("Search features...") },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
-                                listOf("All", "Relationship", "Memories", "Together", "Special").forEach { c ->
-                                    FilterChip(selected = featureCat == c, onClick = { featureCat = c }, label = { Text(c, fontSize = 11.sp) })
-                                }
-                            }
-                            val filteredFeatures = remember(featureQuery, featureCat) {
-                                FeatureRegistry.all.filter { f ->
-                                    (featureCat == "All" || f.category == featureCat) &&
-                                        (featureQuery.isBlank() || f.title.contains(featureQuery, true) || f.subtitle.contains(featureQuery, true))
-                                }
-                            }
-                            filteredFeatures.forEach { f ->
-                                Card(
-                                    onClick = { f.targetTab?.let(onSelectTab) },
-                                    colors = CardDefaults.cardColors(containerColor = OledCard),
-                                    border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.28f)),
-                                    shape = RoundedCornerShape(16.dp),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                        Icon(f.icon, contentDescription = f.title, tint = PinkAccent)
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            Text(f.title, color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                                            Text(f.subtitle, color = TextSecondary, fontSize = 12.sp)
-                                        }
-                                        Text("Open →", color = PurpleAccent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                                     }
                                 }
                             }
@@ -1331,49 +1030,6 @@ fun GalleryScreen(
                         }
                     }
                     item {
-                        var featureQuery by remember { mutableStateOf("") }
-                        var featureCat by remember { mutableStateOf("All") }
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("Explore Our Space ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                            OutlinedTextField(
-                                value = featureQuery,
-                                onValueChange = { featureQuery = it },
-                                placeholder = { Text("Search features...") },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
-                                listOf("All", "Relationship", "Memories", "Together", "Special").forEach { c ->
-                                    FilterChip(selected = featureCat == c, onClick = { featureCat = c }, label = { Text(c, fontSize = 11.sp) })
-                                }
-                            }
-                            val filteredFeatures = remember(featureQuery, featureCat) {
-                                FeatureRegistry.all.filter { f ->
-                                    (featureCat == "All" || f.category == featureCat) &&
-                                        (featureQuery.isBlank() || f.title.contains(featureQuery, true) || f.subtitle.contains(featureQuery, true))
-                                }
-                            }
-                            filteredFeatures.forEach { f ->
-                                Card(
-                                    onClick = { f.targetTab?.let(onSelectTab) },
-                                    colors = CardDefaults.cardColors(containerColor = OledCard),
-                                    border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.28f)),
-                                    shape = RoundedCornerShape(16.dp),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                        Icon(f.icon, contentDescription = f.title, tint = PinkAccent)
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            Text(f.title, color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                                            Text(f.subtitle, color = TextSecondary, fontSize = 12.sp)
-                                        }
-                                        Text("Open →", color = PurpleAccent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    item {
                         Card(
                             colors = CardDefaults.cardColors(containerColor = OledCard),
                             border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.3f)),
@@ -1393,49 +1049,6 @@ fun GalleryScreen(
                                             Text(count, color = PurpleAccent, fontWeight = FontWeight.Bold, fontSize = 18.sp)
                                             Text(label, color = TextSecondary, fontSize = 11.sp)
                                         }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    item {
-                        var featureQuery by remember { mutableStateOf("") }
-                        var featureCat by remember { mutableStateOf("All") }
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("Explore Our Space ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                            OutlinedTextField(
-                                value = featureQuery,
-                                onValueChange = { featureQuery = it },
-                                placeholder = { Text("Search features...") },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
-                                listOf("All", "Relationship", "Memories", "Together", "Special").forEach { c ->
-                                    FilterChip(selected = featureCat == c, onClick = { featureCat = c }, label = { Text(c, fontSize = 11.sp) })
-                                }
-                            }
-                            val filteredFeatures = remember(featureQuery, featureCat) {
-                                FeatureRegistry.all.filter { f ->
-                                    (featureCat == "All" || f.category == featureCat) &&
-                                        (featureQuery.isBlank() || f.title.contains(featureQuery, true) || f.subtitle.contains(featureQuery, true))
-                                }
-                            }
-                            filteredFeatures.forEach { f ->
-                                Card(
-                                    onClick = { f.targetTab?.let(onSelectTab) },
-                                    colors = CardDefaults.cardColors(containerColor = OledCard),
-                                    border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.28f)),
-                                    shape = RoundedCornerShape(16.dp),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                        Icon(f.icon, contentDescription = f.title, tint = PinkAccent)
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            Text(f.title, color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                                            Text(f.subtitle, color = TextSecondary, fontSize = 12.sp)
-                                        }
-                                        Text("Open →", color = PurpleAccent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                                     }
                                 }
                             }
