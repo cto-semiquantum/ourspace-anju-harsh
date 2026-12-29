@@ -605,6 +605,17 @@ fun GalleryScreen(
                         Text("Replying to: $replyTo (tap to clear)", color = BlueAccent, fontSize = 11.sp, modifier = Modifier.clickable { replyTo = "" })
                     }
                     Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier.horizontalScroll(rememberScrollState()).padding(top = 4.dp)
+                    ) {
+                        listOf("Miss You ❤️", "Hug 🤗", "Good Morning ☀️", "Good Night 🌙").forEach { quick ->
+                            SuggestionChip(
+                                onClick = { onSendMessage(quick, "") },
+                                label = { Text(quick, fontSize = 11.sp) }
+                            )
+                        }
+                    }
+                    Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         modifier = Modifier.padding(vertical = 8.dp)
