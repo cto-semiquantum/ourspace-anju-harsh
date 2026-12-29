@@ -413,36 +413,84 @@ fun GalleryScreen(
                         Text("No memories yet. Tap + to share.", color = TextSecondary)
                     }
                 } else if (selectedTab == GalleryTab.PROFILE) {
-                Column(
+                LazyColumn(
                     modifier = Modifier.fillMaxSize().padding(top = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    contentPadding = PaddingValues(bottom = 24.dp)
                 ) {
-                    Card(
-                        colors = CardDefaults.cardColors(containerColor = OledCard),
-                        border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.35f)),
-                        shape = RoundedCornerShape(20.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text("Anju × Harsh ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 20.sp)
-                            Text("Paired with $partnerName", color = TextSecondary, fontSize = 13.sp)
-                            Text("Version ${com.ourspace.app.BuildConfig.VERSION_NAME} (Code ${com.ourspace.app.BuildConfig.VERSION_CODE})", color = PurpleAccent, fontSize = 12.sp)
+                    item {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(24.dp))
+                                .background(Brush.linearGradient(listOf(PurpleAccent.copy(alpha = 0.25f), PinkAccent.copy(alpha = 0.22f), OledCard)))
+                                .border(1.dp, Brush.linearGradient(listOf(PurpleAccent.copy(0.5f), PinkAccent.copy(0.5f))), RoundedCornerShape(24.dp))
+                                .padding(20.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text("Harsh ♡ Anju", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 22.sp)
+                                Text("A private world, just yours and mine. ♡", color = PinkAccent, fontSize = 12.sp)
+                                Text("Paired with $partnerName", color = TextSecondary, fontSize = 11.sp)
+                            }
                         }
                     }
-                    Button(
-                        onClick = onCheckUpdate,
-                        colors = ButtonDefaults.buttonColors(containerColor = PurpleAccent, contentColor = OledBackground),
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.fillMaxWidth().height(48.dp)
-                    ) {
-                        Text("Check for Updates", fontWeight = FontWeight.SemiBold)
+                    item {
+                        Card(
+                            colors = CardDefaults.cardColors(containerColor = OledCard),
+                            border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.3f)),
+                            shape = RoundedCornerShape(20.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Text("Our Highlights ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                                Row(horizontalArrangement = Arrangement.SpaceEvenly, modifier = Modifier.fillMaxWidth()) {
+                                    listOf(
+                                        "Photos" to "${photos.size}",
+                                        "Chat" to "${messages.size}",
+                                        "Letters" to "${letters.size}",
+                                        "Diary" to "${diary.size}"
+                                    ).forEach { (label, count) ->
+                                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                            Text(count, color = PurpleAccent, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                                            Text(label, color = TextSecondary, fontSize = 11.sp)
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
-                    OutlinedButton(
-                        onClick = onSignOut,
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.fillMaxWidth().height(48.dp)
-                    ) {
-                        Text("Sign Out", color = MaterialTheme.colorScheme.error)
+                    item {
+                        Card(
+                            colors = CardDefaults.cardColors(containerColor = OledCard),
+                            border = BorderStroke(1.dp, PinkAccent.copy(alpha = 0.3f)),
+                            shape = RoundedCornerShape(20.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text("Our Next Up ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                                Text("🎂 Harsh's Birthday in $harshDays days • Anju's in $anjuDays days", color = TextPrimary, fontSize = 13.sp)
+                            }
+                        }
+                    }
+                    item {
+                        Button(
+                            onClick = onCheckUpdate,
+                            colors = ButtonDefaults.buttonColors(containerColor = PurpleAccent, contentColor = OledBackground),
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.fillMaxWidth().height(48.dp)
+                        ) {
+                            Text("Check for Updates (v${com.ourspace.app.BuildConfig.VERSION_NAME})", fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                    item {
+                        OutlinedButton(
+                            onClick = onSignOut,
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.fillMaxWidth().height(48.dp)
+                        ) {
+                            Text("Sign Out", color = MaterialTheme.colorScheme.error)
+                        }
                     }
                 }
             } else {
@@ -553,36 +601,84 @@ fun GalleryScreen(
                                                 Text("Voice Note 🎤", color = TextPrimary, fontSize = 13.sp)
                                             }
                                         } else if (selectedTab == GalleryTab.PROFILE) {
-                Column(
+                LazyColumn(
                     modifier = Modifier.fillMaxSize().padding(top = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    contentPadding = PaddingValues(bottom = 24.dp)
                 ) {
-                    Card(
-                        colors = CardDefaults.cardColors(containerColor = OledCard),
-                        border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.35f)),
-                        shape = RoundedCornerShape(20.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text("Anju × Harsh ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 20.sp)
-                            Text("Paired with $partnerName", color = TextSecondary, fontSize = 13.sp)
-                            Text("Version ${com.ourspace.app.BuildConfig.VERSION_NAME} (Code ${com.ourspace.app.BuildConfig.VERSION_CODE})", color = PurpleAccent, fontSize = 12.sp)
+                    item {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(24.dp))
+                                .background(Brush.linearGradient(listOf(PurpleAccent.copy(alpha = 0.25f), PinkAccent.copy(alpha = 0.22f), OledCard)))
+                                .border(1.dp, Brush.linearGradient(listOf(PurpleAccent.copy(0.5f), PinkAccent.copy(0.5f))), RoundedCornerShape(24.dp))
+                                .padding(20.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text("Harsh ♡ Anju", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 22.sp)
+                                Text("A private world, just yours and mine. ♡", color = PinkAccent, fontSize = 12.sp)
+                                Text("Paired with $partnerName", color = TextSecondary, fontSize = 11.sp)
+                            }
                         }
                     }
-                    Button(
-                        onClick = onCheckUpdate,
-                        colors = ButtonDefaults.buttonColors(containerColor = PurpleAccent, contentColor = OledBackground),
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.fillMaxWidth().height(48.dp)
-                    ) {
-                        Text("Check for Updates", fontWeight = FontWeight.SemiBold)
+                    item {
+                        Card(
+                            colors = CardDefaults.cardColors(containerColor = OledCard),
+                            border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.3f)),
+                            shape = RoundedCornerShape(20.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Text("Our Highlights ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                                Row(horizontalArrangement = Arrangement.SpaceEvenly, modifier = Modifier.fillMaxWidth()) {
+                                    listOf(
+                                        "Photos" to "${photos.size}",
+                                        "Chat" to "${messages.size}",
+                                        "Letters" to "${letters.size}",
+                                        "Diary" to "${diary.size}"
+                                    ).forEach { (label, count) ->
+                                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                            Text(count, color = PurpleAccent, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                                            Text(label, color = TextSecondary, fontSize = 11.sp)
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
-                    OutlinedButton(
-                        onClick = onSignOut,
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.fillMaxWidth().height(48.dp)
-                    ) {
-                        Text("Sign Out", color = MaterialTheme.colorScheme.error)
+                    item {
+                        Card(
+                            colors = CardDefaults.cardColors(containerColor = OledCard),
+                            border = BorderStroke(1.dp, PinkAccent.copy(alpha = 0.3f)),
+                            shape = RoundedCornerShape(20.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text("Our Next Up ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                                Text("🎂 Harsh's Birthday in $harshDays days • Anju's in $anjuDays days", color = TextPrimary, fontSize = 13.sp)
+                            }
+                        }
+                    }
+                    item {
+                        Button(
+                            onClick = onCheckUpdate,
+                            colors = ButtonDefaults.buttonColors(containerColor = PurpleAccent, contentColor = OledBackground),
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.fillMaxWidth().height(48.dp)
+                        ) {
+                            Text("Check for Updates (v${com.ourspace.app.BuildConfig.VERSION_NAME})", fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                    item {
+                        OutlinedButton(
+                            onClick = onSignOut,
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.fillMaxWidth().height(48.dp)
+                        ) {
+                            Text("Sign Out", color = MaterialTheme.colorScheme.error)
+                        }
                     }
                 }
             } else {
@@ -692,36 +788,84 @@ fun GalleryScreen(
                     }
                 }
             } else if (selectedTab == GalleryTab.PROFILE) {
-                Column(
+                LazyColumn(
                     modifier = Modifier.fillMaxSize().padding(top = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    contentPadding = PaddingValues(bottom = 24.dp)
                 ) {
-                    Card(
-                        colors = CardDefaults.cardColors(containerColor = OledCard),
-                        border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.35f)),
-                        shape = RoundedCornerShape(20.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text("Anju × Harsh ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 20.sp)
-                            Text("Paired with $partnerName", color = TextSecondary, fontSize = 13.sp)
-                            Text("Version ${com.ourspace.app.BuildConfig.VERSION_NAME} (Code ${com.ourspace.app.BuildConfig.VERSION_CODE})", color = PurpleAccent, fontSize = 12.sp)
+                    item {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(24.dp))
+                                .background(Brush.linearGradient(listOf(PurpleAccent.copy(alpha = 0.25f), PinkAccent.copy(alpha = 0.22f), OledCard)))
+                                .border(1.dp, Brush.linearGradient(listOf(PurpleAccent.copy(0.5f), PinkAccent.copy(0.5f))), RoundedCornerShape(24.dp))
+                                .padding(20.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text("Harsh ♡ Anju", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 22.sp)
+                                Text("A private world, just yours and mine. ♡", color = PinkAccent, fontSize = 12.sp)
+                                Text("Paired with $partnerName", color = TextSecondary, fontSize = 11.sp)
+                            }
                         }
                     }
-                    Button(
-                        onClick = onCheckUpdate,
-                        colors = ButtonDefaults.buttonColors(containerColor = PurpleAccent, contentColor = OledBackground),
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.fillMaxWidth().height(48.dp)
-                    ) {
-                        Text("Check for Updates", fontWeight = FontWeight.SemiBold)
+                    item {
+                        Card(
+                            colors = CardDefaults.cardColors(containerColor = OledCard),
+                            border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.3f)),
+                            shape = RoundedCornerShape(20.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Text("Our Highlights ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                                Row(horizontalArrangement = Arrangement.SpaceEvenly, modifier = Modifier.fillMaxWidth()) {
+                                    listOf(
+                                        "Photos" to "${photos.size}",
+                                        "Chat" to "${messages.size}",
+                                        "Letters" to "${letters.size}",
+                                        "Diary" to "${diary.size}"
+                                    ).forEach { (label, count) ->
+                                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                            Text(count, color = PurpleAccent, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                                            Text(label, color = TextSecondary, fontSize = 11.sp)
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
-                    OutlinedButton(
-                        onClick = onSignOut,
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.fillMaxWidth().height(48.dp)
-                    ) {
-                        Text("Sign Out", color = MaterialTheme.colorScheme.error)
+                    item {
+                        Card(
+                            colors = CardDefaults.cardColors(containerColor = OledCard),
+                            border = BorderStroke(1.dp, PinkAccent.copy(alpha = 0.3f)),
+                            shape = RoundedCornerShape(20.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text("Our Next Up ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                                Text("🎂 Harsh's Birthday in $harshDays days • Anju's in $anjuDays days", color = TextPrimary, fontSize = 13.sp)
+                            }
+                        }
+                    }
+                    item {
+                        Button(
+                            onClick = onCheckUpdate,
+                            colors = ButtonDefaults.buttonColors(containerColor = PurpleAccent, contentColor = OledBackground),
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.fillMaxWidth().height(48.dp)
+                        ) {
+                            Text("Check for Updates (v${com.ourspace.app.BuildConfig.VERSION_NAME})", fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                    item {
+                        OutlinedButton(
+                            onClick = onSignOut,
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.fillMaxWidth().height(48.dp)
+                        ) {
+                            Text("Sign Out", color = MaterialTheme.colorScheme.error)
+                        }
                     }
                 }
             } else {
@@ -789,36 +933,84 @@ fun GalleryScreen(
                             }
                         }
                     } else if (selectedTab == GalleryTab.PROFILE) {
-                Column(
+                LazyColumn(
                     modifier = Modifier.fillMaxSize().padding(top = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    contentPadding = PaddingValues(bottom = 24.dp)
                 ) {
-                    Card(
-                        colors = CardDefaults.cardColors(containerColor = OledCard),
-                        border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.35f)),
-                        shape = RoundedCornerShape(20.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text("Anju × Harsh ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 20.sp)
-                            Text("Paired with $partnerName", color = TextSecondary, fontSize = 13.sp)
-                            Text("Version ${com.ourspace.app.BuildConfig.VERSION_NAME} (Code ${com.ourspace.app.BuildConfig.VERSION_CODE})", color = PurpleAccent, fontSize = 12.sp)
+                    item {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(24.dp))
+                                .background(Brush.linearGradient(listOf(PurpleAccent.copy(alpha = 0.25f), PinkAccent.copy(alpha = 0.22f), OledCard)))
+                                .border(1.dp, Brush.linearGradient(listOf(PurpleAccent.copy(0.5f), PinkAccent.copy(0.5f))), RoundedCornerShape(24.dp))
+                                .padding(20.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text("Harsh ♡ Anju", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 22.sp)
+                                Text("A private world, just yours and mine. ♡", color = PinkAccent, fontSize = 12.sp)
+                                Text("Paired with $partnerName", color = TextSecondary, fontSize = 11.sp)
+                            }
                         }
                     }
-                    Button(
-                        onClick = onCheckUpdate,
-                        colors = ButtonDefaults.buttonColors(containerColor = PurpleAccent, contentColor = OledBackground),
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.fillMaxWidth().height(48.dp)
-                    ) {
-                        Text("Check for Updates", fontWeight = FontWeight.SemiBold)
+                    item {
+                        Card(
+                            colors = CardDefaults.cardColors(containerColor = OledCard),
+                            border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.3f)),
+                            shape = RoundedCornerShape(20.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Text("Our Highlights ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                                Row(horizontalArrangement = Arrangement.SpaceEvenly, modifier = Modifier.fillMaxWidth()) {
+                                    listOf(
+                                        "Photos" to "${photos.size}",
+                                        "Chat" to "${messages.size}",
+                                        "Letters" to "${letters.size}",
+                                        "Diary" to "${diary.size}"
+                                    ).forEach { (label, count) ->
+                                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                            Text(count, color = PurpleAccent, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                                            Text(label, color = TextSecondary, fontSize = 11.sp)
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
-                    OutlinedButton(
-                        onClick = onSignOut,
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.fillMaxWidth().height(48.dp)
-                    ) {
-                        Text("Sign Out", color = MaterialTheme.colorScheme.error)
+                    item {
+                        Card(
+                            colors = CardDefaults.cardColors(containerColor = OledCard),
+                            border = BorderStroke(1.dp, PinkAccent.copy(alpha = 0.3f)),
+                            shape = RoundedCornerShape(20.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text("Our Next Up ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                                Text("🎂 Harsh's Birthday in $harshDays days • Anju's in $anjuDays days", color = TextPrimary, fontSize = 13.sp)
+                            }
+                        }
+                    }
+                    item {
+                        Button(
+                            onClick = onCheckUpdate,
+                            colors = ButtonDefaults.buttonColors(containerColor = PurpleAccent, contentColor = OledBackground),
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.fillMaxWidth().height(48.dp)
+                        ) {
+                            Text("Check for Updates (v${com.ourspace.app.BuildConfig.VERSION_NAME})", fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                    item {
+                        OutlinedButton(
+                            onClick = onSignOut,
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.fillMaxWidth().height(48.dp)
+                        ) {
+                            Text("Sign Out", color = MaterialTheme.colorScheme.error)
+                        }
                     }
                 }
             } else {
