@@ -1065,8 +1065,17 @@ private fun PhotoCard(
     ) {
         Column {
             Box(modifier = Modifier.height(190.dp).fillMaxWidth()) {
+                val context = androidx.compose.ui.platform.LocalContext.current
+                val imgRequest = remember(imageUrl, photo.storagePath) {
+                    coil.request.ImageRequest.Builder(context)
+                        .data(imageUrl)
+                        .memoryCacheKey(photo.storagePath.ifBlank { photo.id })
+                        .diskCacheKey(photo.storagePath.ifBlank { photo.id })
+                        .crossfade(true)
+                        .build()
+                }
                 AsyncImage(
-                    model = imageUrl,
+                    model = imgRequest,
                     contentDescription = photo.caption,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
