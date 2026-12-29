@@ -3,6 +3,7 @@ package com.ourspace.app
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.PickVisualMediaRequest
@@ -41,6 +42,14 @@ class MainActivity : ComponentActivity() {
                 LaunchedEffect(state.isAuthenticated) {
                     if (state.isAuthenticated) {
                         availableUpdate = com.ourspace.app.update.UpdateManager.checkForUpdate()
+                    }
+                }
+
+                BackHandler(enabled = state.selectedPhoto != null || state.selectedTab != com.ourspace.app.ui.GalleryTab.HOME) {
+                    if (state.selectedPhoto != null) {
+                        vm.openPhoto(null)
+                    } else {
+                        vm.selectTab(com.ourspace.app.ui.GalleryTab.HOME)
                     }
                 }
 
