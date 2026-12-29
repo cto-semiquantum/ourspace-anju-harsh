@@ -130,6 +130,11 @@ class MainActivity : ComponentActivity() {
                             letters = state.letters,
                             diary = state.diary,
                             together = state.together,
+                            pet = state.pet,
+                            moods = state.moods,
+                            songs = state.songs,
+                            calendar = state.calendar,
+                            capsules = state.capsules,
                             selectedTab = state.selectedTab,
                             isLoading = state.isLoading,
                             error = state.error,
@@ -155,6 +160,11 @@ class MainActivity : ComponentActivity() {
                             onAddTogether = vm::addTogetherItem,
                             onVoteTogether = vm::voteTogetherItem,
                             onToggleGoal = vm::toggleTogetherGoal,
+                            onInteractPet = vm::interactPet,
+                            onSetMood = vm::setMood,
+                            onAddSong = vm::addSong,
+                            onAddCalendar = vm::addCalendarEvent,
+                            onCreateCapsule = vm::createCapsule,
                             onUpdateLoveNote = vm::updateLoveNote,
                             onCheckUpdate = {
                                 scope.launch {

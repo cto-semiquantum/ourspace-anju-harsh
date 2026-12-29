@@ -43,10 +43,15 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.ourspace.app.data.model.CalendarEventDto
+import com.ourspace.app.data.model.CapsuleDto
 import com.ourspace.app.data.model.LetterDto
 import com.ourspace.app.data.model.MessageDto
+import com.ourspace.app.data.model.MoodDto
+import com.ourspace.app.data.model.PetDto
 import com.ourspace.app.data.model.PhotoDto
 import com.ourspace.app.data.model.QuestionDto
+import com.ourspace.app.data.model.SongDto
 import com.ourspace.app.data.model.TogetherItemDto
 import com.ourspace.app.ui.GalleryTab
 import com.ourspace.app.ui.theme.*
@@ -64,6 +69,11 @@ fun GalleryScreen(
     letters: List<LetterDto>,
     diary: List<LetterDto>,
     together: List<TogetherItemDto>,
+    pet: PetDto,
+    moods: List<MoodDto>,
+    songs: List<SongDto>,
+    calendar: List<CalendarEventDto>,
+    capsules: List<CapsuleDto>,
     selectedTab: GalleryTab,
     isLoading: Boolean,
     error: String?,
@@ -85,6 +95,11 @@ fun GalleryScreen(
     onAddTogether: (String, String, String, String) -> Unit,
     onVoteTogether: (String, String) -> Unit,
     onToggleGoal: (String, Boolean) -> Unit,
+    onInteractPet: (String) -> Unit,
+    onSetMood: (String, String) -> Unit,
+    onAddSong: (String, String, String) -> Unit,
+    onAddCalendar: (String, String) -> Unit,
+    onCreateCapsule: (String, String, Long) -> Unit,
     onUpdateLoveNote: (String) -> Unit,
     onCheckUpdate: () -> Unit,
     onSignOut: () -> Unit
