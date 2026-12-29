@@ -147,6 +147,16 @@ class MainActivity : ComponentActivity() {
                             onVoteTogether = vm::voteTogetherItem,
                             onToggleGoal = vm::toggleTogetherGoal,
                             onUpdateLoveNote = vm::updateLoveNote,
+                            onCheckUpdate = {
+                                scope.launch {
+                                    val found = com.ourspace.app.update.UpdateManager.checkForUpdate()
+                                    if (found != null) {
+                                        availableUpdate = found
+                                    } else {
+                                        android.widget.Toast.makeText(context, "You are on the latest version!", android.widget.Toast.LENGTH_SHORT).show()
+                                    }
+                                }
+                            },
                             onSignOut = vm::signOut
                         )
                     }

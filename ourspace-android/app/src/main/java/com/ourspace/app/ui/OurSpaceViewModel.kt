@@ -28,7 +28,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 
-enum class GalleryTab { HOME, CUTE, PRIVATE, FAVOURITES, TIMELINE, CHAT, QUESTIONS, LETTERS, DIARY, TOGETHER }
+enum class GalleryTab { HOME, CUTE, PRIVATE, FAVOURITES, TIMELINE, CHAT, QUESTIONS, LETTERS, DIARY, TOGETHER, PROFILE }
 
 data class OurSpaceUiState(
     val isAuthenticated: Boolean = false,

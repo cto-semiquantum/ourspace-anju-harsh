@@ -27,6 +27,7 @@ import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Mail
 import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.QuestionAnswer
@@ -85,6 +86,7 @@ fun GalleryScreen(
     onVoteTogether: (String, String) -> Unit,
     onToggleGoal: (String, Boolean) -> Unit,
     onUpdateLoveNote: (String) -> Unit,
+    onCheckUpdate: () -> Unit,
     onSignOut: () -> Unit
 ) {
     val isGallery = selectedTab == GalleryTab.CUTE || selectedTab == GalleryTab.PRIVATE ||
@@ -102,6 +104,9 @@ fun GalleryScreen(
                     }
                 },
                 actions = {
+                    IconButton(onClick = { onSelectTab(GalleryTab.PROFILE) }) {
+                        Icon(Icons.Default.Person, contentDescription = "Profile", tint = PinkAccent)
+                    }
                     IconButton(onClick = onSignOut) {
                         Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = "Sign out", tint = TextSecondary)
                     }
@@ -407,7 +412,40 @@ fun GalleryScreen(
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Text("No memories yet. Tap + to share.", color = TextSecondary)
                     }
-                } else {
+                } else if (selectedTab == GalleryTab.PROFILE) {
+                Column(
+                    modifier = Modifier.fillMaxSize().padding(top = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = OledCard),
+                        border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.35f)),
+                        shape = RoundedCornerShape(20.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text("Anju × Harsh ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                            Text("Paired with $partnerName", color = TextSecondary, fontSize = 13.sp)
+                            Text("Version ${com.ourspace.app.BuildConfig.VERSION_NAME} (Code ${com.ourspace.app.BuildConfig.VERSION_CODE})", color = PurpleAccent, fontSize = 12.sp)
+                        }
+                    }
+                    Button(
+                        onClick = onCheckUpdate,
+                        colors = ButtonDefaults.buttonColors(containerColor = PurpleAccent, contentColor = OledBackground),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth().height(48.dp)
+                    ) {
+                        Text("Check for Updates", fontWeight = FontWeight.SemiBold)
+                    }
+                    OutlinedButton(
+                        onClick = onSignOut,
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth().height(48.dp)
+                    ) {
+                        Text("Sign Out", color = MaterialTheme.colorScheme.error)
+                    }
+                }
+            } else {
                     LazyVerticalGrid(
                         columns = GridCells.Fixed(2),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -502,7 +540,40 @@ fun GalleryScreen(
                                                 }
                                                 Text("Voice Note 🎤", color = TextPrimary, fontSize = 13.sp)
                                             }
-                                        } else {
+                                        } else if (selectedTab == GalleryTab.PROFILE) {
+                Column(
+                    modifier = Modifier.fillMaxSize().padding(top = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = OledCard),
+                        border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.35f)),
+                        shape = RoundedCornerShape(20.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text("Anju × Harsh ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                            Text("Paired with $partnerName", color = TextSecondary, fontSize = 13.sp)
+                            Text("Version ${com.ourspace.app.BuildConfig.VERSION_NAME} (Code ${com.ourspace.app.BuildConfig.VERSION_CODE})", color = PurpleAccent, fontSize = 12.sp)
+                        }
+                    }
+                    Button(
+                        onClick = onCheckUpdate,
+                        colors = ButtonDefaults.buttonColors(containerColor = PurpleAccent, contentColor = OledBackground),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth().height(48.dp)
+                    ) {
+                        Text("Check for Updates", fontWeight = FontWeight.SemiBold)
+                    }
+                    OutlinedButton(
+                        onClick = onSignOut,
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth().height(48.dp)
+                    ) {
+                        Text("Sign Out", color = MaterialTheme.colorScheme.error)
+                    }
+                }
+            } else {
                                             Text(m.text, color = TextPrimary, fontSize = 14.sp)
                                         }
                                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -597,6 +668,39 @@ fun GalleryScreen(
                         }
                     }
                 }
+            } else if (selectedTab == GalleryTab.PROFILE) {
+                Column(
+                    modifier = Modifier.fillMaxSize().padding(top = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = OledCard),
+                        border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.35f)),
+                        shape = RoundedCornerShape(20.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text("Anju × Harsh ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                            Text("Paired with $partnerName", color = TextSecondary, fontSize = 13.sp)
+                            Text("Version ${com.ourspace.app.BuildConfig.VERSION_NAME} (Code ${com.ourspace.app.BuildConfig.VERSION_CODE})", color = PurpleAccent, fontSize = 12.sp)
+                        }
+                    }
+                    Button(
+                        onClick = onCheckUpdate,
+                        colors = ButtonDefaults.buttonColors(containerColor = PurpleAccent, contentColor = OledBackground),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth().height(48.dp)
+                    ) {
+                        Text("Check for Updates", fontWeight = FontWeight.SemiBold)
+                    }
+                    OutlinedButton(
+                        onClick = onSignOut,
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth().height(48.dp)
+                    ) {
+                        Text("Sign Out", color = MaterialTheme.colorScheme.error)
+                    }
+                }
             } else {
                 // Sub-switcher for Letters / Diary / Together under "More"
                 Column(modifier = Modifier.fillMaxSize()) {
@@ -661,7 +765,40 @@ fun GalleryScreen(
                                 }
                             }
                         }
-                    } else {
+                    } else if (selectedTab == GalleryTab.PROFILE) {
+                Column(
+                    modifier = Modifier.fillMaxSize().padding(top = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = OledCard),
+                        border = BorderStroke(1.dp, PurpleAccent.copy(alpha = 0.35f)),
+                        shape = RoundedCornerShape(20.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text("Anju × Harsh ♡", color = PinkAccent, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                            Text("Paired with $partnerName", color = TextSecondary, fontSize = 13.sp)
+                            Text("Version ${com.ourspace.app.BuildConfig.VERSION_NAME} (Code ${com.ourspace.app.BuildConfig.VERSION_CODE})", color = PurpleAccent, fontSize = 12.sp)
+                        }
+                    }
+                    Button(
+                        onClick = onCheckUpdate,
+                        colors = ButtonDefaults.buttonColors(containerColor = PurpleAccent, contentColor = OledBackground),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth().height(48.dp)
+                    ) {
+                        Text("Check for Updates", fontWeight = FontWeight.SemiBold)
+                    }
+                    OutlinedButton(
+                        onClick = onSignOut,
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth().height(48.dp)
+                    ) {
+                        Text("Sign Out", color = MaterialTheme.colorScheme.error)
+                    }
+                }
+            } else {
                         var goalInput by remember { mutableStateOf("") }
                         Card(colors = CardDefaults.cardColors(containerColor = OledCard), shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(12.dp)) {
