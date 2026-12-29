@@ -151,6 +151,7 @@ class MainActivity : ComponentActivity() {
                             onReactMessage = vm::reactToMessage,
                             onDeleteMessage = vm::deleteMessage,
                             onSendVoice = vm::sendVoiceMessage,
+                            onSendImage = { uri -> vm.sendImageMessage(context, uri) },
                             resolveAudioUrl = vm::resolveAudioUrl,
                             onAddQuestion = vm::addQuestion,
                             onAnswerQuestion = vm::answerQuestion,

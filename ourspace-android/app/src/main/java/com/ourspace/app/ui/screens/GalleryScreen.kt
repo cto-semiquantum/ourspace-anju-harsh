@@ -87,6 +87,7 @@ fun GalleryScreen(
     onReactMessage: (String, String) -> Unit,
     onDeleteMessage: (String) -> Unit,
     onSendVoice: (java.io.File) -> Unit,
+    onSendImage: (android.net.Uri) -> Unit,
     resolveAudioUrl: suspend (String) -> String,
     onAddQuestion: (String, String) -> Unit,
     onAnswerQuestion: (String, String) -> Unit,
@@ -709,6 +710,13 @@ fun GalleryScreen(
                 var voiceFile by remember { mutableStateOf<java.io.File?>(null) }
                 var playingId by remember { mutableStateOf<String?>(null) }
                 var player by remember { mutableStateOf<android.media.MediaPlayer?>(null) }
+                val chatListState = androidx.compose.foundation.lazy.rememberLazyListState()
+                LaunchedEffect(messages.size) {
+                    if (messages.isNotEmpty()) chatListState.animateScrollToItem(messages.lastIndex)
+                }
+                val chatPhotoPicker = androidx.activity.compose.rememberLauncherForActivityResult(
+                    androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()
+                ) { uri -> if (uri != null) onSendImage(uri) }
 
                 val micPermissionLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
                     androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
@@ -742,6 +750,7 @@ fun GalleryScreen(
                         Text("$partnerName ♡ • Online", color = PinkAccent, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
                     }
                     LazyColumn(
+                        state = chatListState,
                         modifier = Modifier.weight(1f).fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                         contentPadding = PaddingValues(vertical = 8.dp)
@@ -1010,6 +1019,11 @@ fun GalleryScreen(
                             singleLine = true,
                             modifier = Modifier.weight(1f)
                         )
+                        IconButton(onClick = {
+                            chatPhotoPicker.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly))
+                        }) {
+                            Icon(Icons.Default.AddPhotoAlternate, contentDescription = "Send Photo", tint = PurpleAccent)
+                        }
                         IconButton(onClick = {
                             if (isRecording) {
                                 runCatching { recorder?.stop() }; recorder?.release(); recorder = null; isRecording = false

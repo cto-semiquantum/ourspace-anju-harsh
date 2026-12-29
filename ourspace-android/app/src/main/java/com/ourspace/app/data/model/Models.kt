@@ -51,6 +51,7 @@ data class MessageDto(
     val senderName: String = "",
     val text: String = "",
     val audioPath: String = "",
+    val imagePath: String = "",
     val replyToText: String = "",
     val reactions: Map<String, String> = emptyMap(),
     val editedAt: Long? = null,

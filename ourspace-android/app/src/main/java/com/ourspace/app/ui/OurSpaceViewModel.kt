@@ -292,6 +292,14 @@ class OurSpaceViewModel : ViewModel() {
         }
     }
 
+    fun sendImageMessage(context: Context, uri: Uri) {
+        val coupleId = _uiState.value.couple?.id ?: return
+        viewModelScope.launch {
+            runCatching { repo.sendImageMessage(context, coupleId, uri) }
+                .onFailure { e -> _uiState.update { it.copy(error = e.message ?: "Photo send failed") } }
+        }
+    }
+
     suspend fun resolveAudioUrl(audioPath: String): String =
         runCatching { repo.getSignedDownloadUrl(audioPath) }.getOrDefault("")
 

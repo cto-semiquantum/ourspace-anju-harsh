@@ -472,6 +472,7 @@ class FirebaseRepository {
                         senderName = doc.getString("senderName") ?: "Partner",
                         text = doc.getString("text") ?: "",
                         audioPath = doc.getString("audioPath") ?: "",
+                        imagePath = doc.getString("imagePath") ?: "",
                         replyToText = doc.getString("replyToText") ?: "",
                         reactions = rx,
                         editedAt = doc.getLong("editedAt"),
@@ -517,6 +518,26 @@ class FirebaseRepository {
             .collection("messages").document(messageId)
             .delete()
             .await()
+    }
+
+    suspend fun sendImageMessage(context: Context, coupleId: String, imageUri: Uri) {
+        val user = auth.currentUser ?: error("Not signed in")
+        val (bytes, mimeType) = withContext(Dispatchers.IO) {
+            val mime = context.contentResolver.getType(imageUri) ?: "image/jpeg"
+            val data = context.contentResolver.openInputStream(imageUri)?.use { it.readBytes() } ?: error("Unable to read image")
+            data to mime
+        }
+        val brokerRes = callBroker(JSONObject().put("action", "upload-url").put("mimeType", mimeType).put("sizeBytes", bytes.size))
+        val storagePath = brokerRes.getString("storagePath")
+        val signedUploadUrl = brokerRes.getString("signedUrl")
+        withContext(Dispatchers.IO) {
+            val putReq = Request.Builder().url(signedUploadUrl).put(bytes.toRequestBody(mimeType.toMediaType())).build()
+            http.newCall(putReq).execute().use { res -> if (!res.isSuccessful) error("Image upload failed (${res.code})") }
+        }
+        val senderName = db.collection("users").document(user.uid).get().await().getString("displayName") ?: "Partner"
+        db.collection("couples").document(coupleId).collection("messages").add(
+            mapOf("senderUid" to user.uid, "senderName" to senderName, "text" to "📷 Photo", "audioPath" to "", "imagePath" to storagePath, "replyToText" to "", "reactions" to emptyMap<String, String>(), "createdAt" to System.currentTimeMillis())
+        ).await()
     }
 
     suspend fun sendVoiceMessage(coupleId: String, audioFile: java.io.File) {
